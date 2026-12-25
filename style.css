@@ -82,5 +82,11 @@ footer span { font-size: .75rem; color: #887b9b; }
   .envelope.open .letter { transform: translateY(-235px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  /* حرکت قلب‌های شناور را حفظ می‌کنیم؛ فقط اسکرول خودکار را غیرفعال می‌کنیم. */
+  html { scroll-behavior: auto !important; }
 }
+
+/* نمایش مطمئن قلب‌ها در مرورگرهای موبایل */
+.floating-hearts { z-index: 2; }
+main { z-index: 3; }
+.float-heart { display: block; will-change: transform, opacity; }
