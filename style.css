@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #100b20;
+  --pink: #ff83b7;
+  --rose: #ffb6d2;
+  --lavender: #bca6ff;
+  --text: #fff3fa;
+  --muted: #c9bad8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; overflow-x: hidden;
+  color: var(--text); font-family: 'Vazirmatn', sans-serif;
+  background: radial-gradient(ellipse at 50% 15%, #302044 0%, #171027 42%, #0c0918 100%);
+}
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main { position: relative; z-index: 1; }
+.sky-glow { position: fixed; width: 340px; height: 340px; border-radius: 50%; filter: blur(100px); opacity: .18; pointer-events: none; }
+.glow-one { background: #fa65aa; top: 8%; right: -170px; }
+.glow-two { background: #8262ff; bottom: 8%; left: -180px; }
+.hero {
+  min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; padding: 70px 22px 45px;
+}
+.eyebrow, .section-label { color: #e4c9f5; letter-spacing: .3px; font-size: .9rem; }
+.tiny-star { color: var(--pink); padding: 0 8px; }
+.heart-wrap { position: relative; width: 170px; height: 170px; display: grid; place-items: center; margin: 30px 0 8px; }
+.heart-aura { position: absolute; width: 150px; height: 150px; border-radius: 50%; background: #ff5ca5; filter: blur(45px); opacity: .3; animation: pulse 2.4s infinite; }
+.big-heart { color: #ff75ad; font-size: 112px; line-height: 1; text-shadow: 0 0 18px #ff5ca5, 0 0 55px #f04498; animation: heartbeat 1.5s infinite; }
+h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 4px 0 8px; font-weight: 800; }
+h1 span { color: var(--rose); text-shadow: 0 0 25px #ff83b755; }
+.hero-text { color: var(--muted); font-size: clamp(1rem, 3vw, 1.2rem); margin: 5px 0 28px; }
+.main-button {
+  border: 1px solid #ffc0dc88; border-radius: 999px; padding: 13px 25px;
+  color: white; font: inherit; font-size: 1rem; cursor: pointer;
+  background: linear-gradient(110deg, #c44e91, #7658bd); box-shadow: 0 8px 30px #b54b9650;
+  transition: transform .25s, box-shadow .25s;
+}
+.main-button:hover { transform: translateY(-3px); box-shadow: 0 12px 35px #d65cae70; }
+.main-button span { margin-right: 7px; font-size: 1.2rem; }
+.scroll-hint { margin-top: 65px; color: #a99ab9; font-size: .85rem; }
+.scroll-hint span { display: block; color: var(--pink); font-size: 1.5rem; animation: bob 1.5s infinite; }
+.letter-section, .wish-section { min-height: 90svh; padding: 90px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+h2 { font-size: clamp(1.8rem, 6vw, 2.7rem); margin: 8px 0 34px; }
+.envelope { position: relative; width: min(330px, 85vw); height: 220px; cursor: pointer; perspective: 900px; filter: drop-shadow(0 18px 30px #0006); outline: none; }
+.envelope-back { position: absolute; inset: 0; background: #b85b91; border-radius: 8px; }
+.letter { position: absolute; z-index: 2; left: 7%; width: 86%; height: 92%; bottom: 4%; background: #fff4f8; color: #57364d; border-radius: 5px; transition: transform .8s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+.letter-inner { padding: 17px 18px; text-align: right; font-size: .78rem; line-height: 1.9; }
+.letter-inner h3 { text-align: center; font-size: 1.05rem; margin: 2px 0 8px; color: #a83e78; }
+.letter-inner p { margin: 7px 0; }
+.letter-sparkle { text-align: center; color: #d66b9e; font-size: 1.2rem; }
+.signature { text-align: left; color: #a83e78; font-weight: 700; }
+.envelope-flap { position: absolute; z-index: 4; inset: 0; background: #df8bb4; clip-path: polygon(0 0, 100% 0, 50% 58%); transform-origin: top; transition: transform .7s; }
+.envelope-front { position: absolute; z-index: 3; inset: 0; background: linear-gradient(145deg, #e99bc0, #bd5b92); clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%); border-radius: 0 0 8px 8px; }
+.seal { position: absolute; z-index: 5; top: 47%; left: 50%; transform: translate(-50%,-50%); color: white; font-size: 25px; text-shadow: 0 2px 8px #8e3569; transition: opacity .3s; }
+.envelope.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+.envelope.open .letter { transform: translateY(-145px); transition-delay: .25s; }
+.envelope.open .seal { opacity: 0; }
+.tap-hint { color: #bbaacb; font-size: .85rem; margin-top: 45px; }
+.wish-card { width: min(520px, 92vw); padding: 42px 25px; border: 1px solid #d6b6ff35; border-radius: 25px; background: linear-gradient(145deg, #ffffff0d, #e9b9ff08); box-shadow: 0 15px 60px #0003, inset 0 0 35px #d99bff08; backdrop-filter: blur(10px); }
+.wish-icon { color: #e5c4ff; font-size: 2.2rem; margin-bottom: 12px; }
+.wish-card p { color: #e6d9f0; line-height: 2.2; font-size: clamp(1.05rem, 4vw, 1.35rem); }
+.wish-card strong { color: #ffb4d2; }
+.wish-stars { color: #d9b7ff; margin-top: 18px; }
+footer { text-align: center; padding: 45px 20px 55px; color: #b9a9c8; font-size: .9rem; }
+.footer-heart { color: var(--pink); font-size: 1.8rem; animation: heartbeat 1.5s infinite; }
+footer p { margin: 5px 0; }
+footer span { font-size: .75rem; color: #887b9b; }
+.floating-hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.float-heart { position: absolute; bottom: -30px; color: #ff9ac4; opacity: 0; animation: floatUp linear forwards; text-shadow: 0 0 12px #ff70b4; }
+@keyframes heartbeat { 0%,100% { transform: scale(1); } 12% { transform: scale(1.12); } 24% { transform: scale(1); } 36% { transform: scale(1.08); } }
+@keyframes pulse { 50% { transform: scale(1.25); opacity: .48; } }
+@keyframes bob { 50% { transform: translateY(7px); } }
+@keyframes floatUp { 0% { transform: translateY(0) rotate(0); opacity: 0; } 12% { opacity: .65; } 90% { opacity: .45; } 100% { transform: translateY(-110vh) rotate(35deg); opacity: 0; } }
+@media (max-width: 420px) {
+  .letter-section { padding-top: 70px; }
+  .envelope { height: 205px; }
+  .letter-inner { font-size: .72rem; padding: 13px 14px; }
+  .envelope.open .letter { transform: translateY(-135px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
